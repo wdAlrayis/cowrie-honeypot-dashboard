@@ -1,0 +1,4 @@
+{"eventid":"cowrie.session.connect","src_ip":"192.168.100.20"}
+{"eventid":"cowrie.login.failed","src_ip":"192.168.100.20"}
+{"eventid":"cowrie.login.success","src_ip":"192.168.100.20"}
+{"eventid":"cowrie.command.input","src_ip":"192.168.100.20","input":"whoami"}

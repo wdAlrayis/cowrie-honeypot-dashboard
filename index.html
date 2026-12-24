@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cowrie | Security monitoring dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="identity"><div class="mark" aria-hidden="true">C</div><div><p class="product">COWRIE LAB</p><strong>Security monitoring</strong></div></div>
+  <div class="actions">
+    <span class="scope"><span class="dot"></span> Offline analysis</span>
+    <label class="button primary" for="log-file">Import log file <span aria-hidden="true">↗</span></label>
+    <input id="log-file" type="file" accept=".json,.jsonl,.ndjson,.log,application/json,text/plain" class="visually-hidden">
+  </div>
+</header>
+<main>
+  <section class="overview">
+    <div><p class="eyebrow">SSH HONEYPOT / CONTROLLED LAB</p><h1>Security events</h1><p class="muted">Authentication, session activity and command monitoring.</p></div>
+    <div class="dataset"><span id="dataset-label">Verified lab summary</span><p id="dataset-detail">22 recorded events · 10 event categories</p><button id="reset" type="button" hidden>Restore lab summary</button></div>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite">Showing the verified initial lab results. Import a Cowrie log to analyse a new dataset.</p>
+  <section class="metrics" aria-label="Key metrics">
+    <article class="metric"><p>Total events</p><strong id="total">—</strong><span>All event types</span></article>
+    <article class="metric"><p>SSH connections</p><strong id="connections">—</strong><span>Session connect events</span></article>
+    <article class="metric"><p>Successful logins</p><strong id="success">—</strong><span>Simulated authentication</span></article>
+    <article class="metric"><p>Failed logins</p><strong id="failed">—</strong><span>Rejected authentication</span></article>
+    <article class="metric"><p>Commands captured</p><strong id="commands-count">—</strong><span>Command-input events</span></article>
+  </section>
+  <div class="layout">
+    <section class="panel distribution" aria-labelledby="event-heading">
+      <div class="panel-head"><div><h2 id="event-heading">Event distribution</h2><p class="muted">Count by Cowrie event type</p></div><span id="categories" class="count-pill">—</span></div>
+      <div id="event-chart" class="chart"></div>
+    </section>
+    <section class="panel source-panel" aria-labelledby="source-heading">
+      <div class="panel-head"><div><h2 id="source-heading">Connection sources</h2><p class="muted">Source IPs in connection events</p></div></div>
+      <div id="sources"></div>
+      <div class="topology">
+        <h3>Initial lab topology</h3>
+        <div class="node"><span class="node-icon">K</span><div><strong>Kali Linux</strong><small>192.168.100.20</small></div></div>
+        <div class="wire"><span>honeypot-lab · internal network</span></div>
+        <div class="node"><span class="node-icon sensor">C</span><div><strong>Ubuntu / Cowrie</strong><small>192.168.100.10:2222</small></div></div>
+      </div>
+    </section>
+    <section class="panel commands" aria-labelledby="command-heading">
+      <div class="panel-head"><div><h2 id="command-heading">Captured commands</h2><p class="muted">Observed SSH shell input, not executed by this dashboard.</p></div><span id="command-label" class="count-pill">—</span></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Order</th><th scope="col">Command input</th><th scope="col">Source IP</th><th scope="col">Recorded timestamp</th></tr></thead><tbody id="command-rows"></tbody></table></div>
+    </section>
+  </div>
+  <footer><strong>Lab scope</strong><p>Initial data is a manually transcribed, verified summary from controlled testing, not public-internet attack traffic. Imported data is processed locally; no files are uploaded. Review and redact sensitive command content before sharing screenshots or logs.</p></footer>
+</main>
+</body>
+</html>
